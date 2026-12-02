@@ -4,9 +4,9 @@ variable "name" {
   #required, no default
 
   validation {
-    # must be 3-63 chars long, lowercase alphanumeric including periods and hyphens, begin and end with letter or number
+    # must be 3-63 chars long, lowercase alphanumeric including hyphens, begin and end with letter or number
     condition     = can(regex("^[a-z0-9][a-z0-9-]*[a-z0-9]$", var.name))
-    error_message = "Bucket name must contain only lowercase alphanumeric characters and may include periods or hyphens. The name must also start and end with an alphanumeric character"
+    error_message = "Bucket name must contain only lowercase alphanumeric characters and may include hyphens. The name must also start and end with an alphanumeric character."
   }
 
   validation {

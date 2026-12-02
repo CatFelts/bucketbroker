@@ -35,8 +35,8 @@
 # DONE WHEN
 #   [x] `make check` passes. Trivy is the judge of "secure by default".
 #   [x] After apply: `lstk aws s3api get-bucket-encryption --bucket <name>` shows aws:kms
-#   [ ] `lstk aws s3 cp README.md s3://<name>/` works, and a second upload creates a new version
-#   [ ] You can explain: SSE-S3 vs SSE-KMS vs SSE-C, and why ACLs are disabled today
+#   [x] `lstk aws s3 cp README.md s3://<name>/` works, and a second upload creates a new version
+#   [x] You can explain: SSE-S3 vs SSE-KMS vs SSE-C, and why ACLs are disabled today
 #
 # STRETCH
 #   - Access logging to a separate log bucket (trivy will suggest this)
