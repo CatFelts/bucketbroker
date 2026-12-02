@@ -5,7 +5,7 @@ variable "name" {
 
   validation {
     # must be 3-63 chars long, lowercase alphanumeric including periods and hyphens, begin and end with letter or number
-    condition     = can(regex("^[a-z0-9][a-z0-9.-]*[a-z0-9]$", var.name))
+    condition     = can(regex("^[a-z0-9][a-z0-9-]*[a-z0-9]$", var.name))
     error_message = "Bucket name must contain only lowercase alphanumeric characters and may include periods or hyphens. The name must also start and end with an alphanumeric character"
   }
 
@@ -27,7 +27,7 @@ variable "kms_key_arn" {
 }
 
 variable "force_destroy" {
-  description = "Inidcates all objects, including locked objects, should be deleted from the bucket when the bucket is destroyed."
+  description = "Indicates all objects, including locked objects, should be deleted from the bucket when the bucket is destroyed."
   type        = bool
   default     = false
 
@@ -35,7 +35,7 @@ variable "force_destroy" {
 }
 
 variable "tags" {
-  description = "Map of key/value tags to attach to the KMS key."
+  description = "Map of key/value tags to attach to the bucket."
   type        = map(string)
   default     = {} # no extra tags by default
 }
@@ -63,7 +63,7 @@ variable "abort_incomplete_multipart_upload" {
 }
 
 variable "object_lock_enabled" {
-  description = "When enabled, the bucket is created with the ability to use object locking. When false, the bucket is created without the abilty to use object locking."
+  description = "When enabled, the bucket is created with the ability to use object locking. When false, the bucket is created without the ability to use object locking."
   type        = bool
   default     = false
 }

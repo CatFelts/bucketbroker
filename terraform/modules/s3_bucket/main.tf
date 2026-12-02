@@ -25,7 +25,7 @@
 #   [x] Use SSE-KMS with var.kms_key_arn, and set bucket_key_enabled = true. S3 Bucket Keys
 #       cut KMS request costs a lot. Be ready to explain why.
 #   [x] Turn on versioning
-#   [ ] Add a bucket policy that denies any request where aws:SecureTransport = "false" (TLS only)
+#   [x] Add a bucket policy that denies any request where aws:SecureTransport = "false" (TLS only)
 #   [x] Add a lifecycle rule that aborts incomplete multipart uploads after N days and expires
 #       noncurrent versions after N days. Otherwise versioning costs grow forever.
 #   [x] Add a `force_destroy` input with default false. Set it true only in envs/local and envs/dev.
@@ -33,8 +33,8 @@
 #       (3–63 chars, lowercase letters, digits, hyphens).
 #
 # DONE WHEN
-#   [ ] `make check` passes. Trivy is the judge of "secure by default".
-#   [ ] After apply: `lstk aws s3api get-bucket-encryption --bucket <name>` shows aws:kms
+#   [x] `make check` passes. Trivy is the judge of "secure by default".
+#   [x] After apply: `lstk aws s3api get-bucket-encryption --bucket <name>` shows aws:kms
 #   [ ] `lstk aws s3 cp README.md s3://<name>/` works, and a second upload creates a new version
 #   [ ] You can explain: SSE-S3 vs SSE-KMS vs SSE-C, and why ACLs are disabled today
 #
@@ -106,5 +106,22 @@ resource "aws_s3_bucket_lifecycle_configuration" "this" {
     }
 
     status = "Enabled"
+  }
+}
+
+resource "aws_s3_bucket_policy" "this" {
+  bucket = aws_s3_bucket.this.id
+  policy = data.aws_iam_policy_document.this.json
+}
+
+data "aws_iam_policy_document" "this" {
+  statement {
+    actions   = ["s3:*"]
+    resources = ["*"]
+    condition {
+      test     = "Bool"
+      values   = ["false"]
+      variable = "aws:SecureTransport"
+    }
   }
 }
