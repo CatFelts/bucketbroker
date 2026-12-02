@@ -4,6 +4,11 @@ A learning project. A developer asks for storage (`blob`, `queue`, …) for a te
 provisions it **encrypted, isolated, within quota, and tagged** on AWS, using Terraform modules
 driven by a Go control plane.
 
+This project has been planned and scaffolded using Claude Code, but as the purpose of this project is
+to learn terraform and aws, I am keeping all code edits manual.
+
+Status: In-progress! KMS Module done, s3 bucket module in progress, sqs rds, and redis planned next.
+
 ```mermaid
 flowchart LR
     dev[Developer] -->|"POST /v1/tenants/acme/storage {type: blob}"| cp[Go control plane]
@@ -35,45 +40,6 @@ terraform/envs/      root configs: local (LocalStack, free) and dev (real AWS)
 controlplane/        Go API (Phase 3)
 docs/                design doc, ADRs, on-prem→cloud mapping, learning log
 ```
-
-## Setup (WSL2 Ubuntu)
-
-Run these once. Read each command before you run it.
-
-```bash
-# Build tools: make (for the Makefile) and gcc (Go's race detector, `go test -race`, needs cgo)
-sudo apt update && sudo apt install -y build-essential
-
-# Terraform (HashiCorp apt repo)
-wget -O- https://apt.releases.hashicorp.com/gpg | sudo gpg --dearmor -o /usr/share/keyrings/hashicorp-archive-keyring.gpg
-echo "deb [signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] https://apt.releases.hashicorp.com $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/hashicorp.list
-sudo apt update && sudo apt install -y terraform
-
-# AWS CLI v2
-curl -sSLo /tmp/awscliv2.zip https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip
-unzip -q /tmp/awscliv2.zip -d /tmp && sudo /tmp/aws/install
-
-# pre-commit (Python tooling)
-sudo apt install -y pipx unzip && pipx ensurepath
-pipx install pre-commit
-
-# lstk: LocalStack's CLI. `lstk aws ...` runs AWS CLI commands against LocalStack.
-# It replaces the deprecated `awslocal`. Other install options: https://docs.localstack.cloud/aws/developer-tools/running-localstack/lstk/
-npm install -g @localstack/lstk
-
-# tflint, trivy, terraform-docs: download release binaries from each project's GitHub releases page
-#   https://github.com/terraform-linters/tflint/releases
-#   https://trivy.dev/latest/getting-started/installation/   (has an apt repo)
-#   https://github.com/terraform-docs/terraform-docs/releases
-```
-
-**Docker:** install Docker Desktop for Windows and turn on *Settings → Resources → WSL integration*
-for your distro. Check with `docker run --rm hello-world`.
-
-**LocalStack token:** create a free Hobby account at <https://app.localstack.cloud>, copy your auth
-token, then run `cp .env.example .env` and paste it in.
-
-**Git hooks:** `pre-commit install`
 
 ## Daily loop
 
