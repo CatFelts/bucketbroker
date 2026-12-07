@@ -35,3 +35,9 @@
 #       it appears in the DLQ
 #   [ ] You can explain: standard vs FIFO, at-least-once delivery, why consumers must be idempotent
 # =============================================================================
+
+resource "aws_sqs_queue" "this" {
+  name              = var.name
+  fifo_queue        = true
+  kms_master_key_id = var.kms_key_arn
+}

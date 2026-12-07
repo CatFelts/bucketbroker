@@ -31,8 +31,8 @@ module "blob" {
 module "queue" {
   source = "../../modules/sqs_queue"
 
-  # TODO: name        = "${local.project}-${local.env}-events"
-  # TODO: kms_key_arn = module.kms.key_arn
+  name        = "${local.project}-${local.env}-events.fifo"
+  kms_key_arn = module.kms.key_arn
 }
 
 # rds_postgres and elasticache_redis are not available on the LocalStack free plan.
